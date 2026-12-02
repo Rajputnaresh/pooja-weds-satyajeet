@@ -11,14 +11,19 @@
 <meta property="og:url" content="https://rajputnaresh.github.io/pooja-weds-satyajeet/" />
 <link rel="canonical" href="https://rajputnaresh.github.io/pooja-weds-satyajeet/" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235c0b1e' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23f6e29c' font-family='Georgia,serif' font-size='22' font-weight='bold'%3EP%26S%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{--maroon-deep:#3d0814;--maroon-rich:#5c0b1e;--maroon-mid:#7a1228;--gold-light:#f6e29c;--gold-mid:#d4af37;--gold-dark:#a67c1e;--ivory:#fdf8ef;--cream:#f7ebd7;}
 html{scroll-behavior:smooth;}
-body{min-height:100vh;font-family:Georgia,'Palatino Linotype','Book Antiqua',serif;background:radial-gradient(circle at top,#5c0b1e 0%,#2b040d 100%);color:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5;}
+body{min-height:100vh;font-family:'Cormorant Garamond',Georgia,'Palatino Linotype',serif;background:radial-gradient(circle at top,#5c0b1e 0%,#220209 100%);color:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.55;letter-spacing:0.01em;}
 .hidden{display:none !important;}
-.font-script{font-family:'Brush Script MT','Segoe Script','Apple Chancery',Georgia,cursive,serif;}
-.gold-text{background:linear-gradient(135deg,#f9e7a8 0%,#d4af37 45%,#fff3c4 70%,#b8891f 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.font-script{font-family:'Great Vibes','Brush Script MT','Apple Chancery',cursive,serif;}
+.env-title,.section-heading,.kicker,.footer-heading{font-family:'Cinzel',Georgia,serif;}
+.gold-text{background:linear-gradient(120deg,#f9e7a8 0%,#d4af37 30%,#fff6d6 50%,#d4af37 70%,#b8891f 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmerGold 5s linear infinite;}
+@keyframes shimmerGold{0%{background-position:0% center;}100%{background-position:200% center;}}
 #envelope-screen{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(circle at center,#610d21 0%,#24030b 100%);transition:opacity 0.65s ease;}
 .mandala-bg{pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.12;}
 .mandala-bg svg{width:420px;height:420px;max-width:92vw;color:var(--gold-mid);animation:spinSlow 48s linear infinite;}
@@ -57,9 +62,11 @@ to{opacity:1;transform:translateY(0);}
 .card-shell{background:linear-gradient(180deg,#4b0918 0%,#3a0612 50%,#4b0918 100%);border:1px solid rgba(212,175,55,0.48);box-shadow:0 25px 70px rgba(0,0,0,0.65),0 0 25px rgba(212,175,55,0.12),inset 0 0 18px rgba(212,175,55,0.06);border-radius:18px;overflow:hidden;position:relative;}
 .gold-bar{height:10px;width:100%;background:linear-gradient(90deg,#a67c1e 0%,#f6e29c 50%,#a67c1e 100%);}
 .card-inner{padding:22px 20px 30px;position:relative;}
-.corner-tl,.corner-tr{pointer-events:none;position:absolute;top:12px;width:38px;height:38px;border-top:2px solid rgba(212,175,55,0.6);}
-.corner-tl{left:12px;border-left:2px solid rgba(212,175,55,0.6);border-top-left-radius:8px;}
-.corner-tr{right:12px;border-right:2px solid rgba(212,175,55,0.6);border-top-right-radius:8px;}
+.corner-tl,.corner-tr,.corner-bl,.corner-br{pointer-events:none;position:absolute;width:38px;height:38px;}
+.corner-tl{top:12px;left:12px;border-top:2px solid rgba(212,175,55,0.65);border-left:2px solid rgba(212,175,55,0.65);border-top-left-radius:8px;}
+.corner-tr{top:12px;right:12px;border-top:2px solid rgba(212,175,55,0.65);border-right:2px solid rgba(212,175,55,0.65);border-top-right-radius:8px;}
+.corner-bl{bottom:12px;left:12px;border-bottom:2px solid rgba(212,175,55,0.65);border-left:2px solid rgba(212,175,55,0.65);border-bottom-left-radius:8px;}
+.corner-br{bottom:12px;right:12px;border-bottom:2px solid rgba(212,175,55,0.65);border-right:2px solid rgba(212,175,55,0.65);border-bottom-right-radius:8px;}
 .replay-wrap{display:flex;justify-content:flex-end;margin-bottom:8px;}
 #replay-btn{background:transparent;color:rgba(246,226,156,0.78);border:1px solid rgba(212,175,55,0.35);border-radius:9999px;padding:4px 12px;font-family:inherit;font-size:12px;cursor:pointer;}
 #replay-btn:hover{color:var(--gold-light);border-color:var(--gold-mid);}
@@ -76,7 +83,7 @@ to{opacity:1;transform:translateY(0);}
 .invite-line{font-size:12px;color:rgba(247,235,215,0.88);max-width:310px;margin:6px auto 0;}
 .couple-box{margin:24px 0;padding:24px 16px;border-radius:14px;background:rgba(44,4,13,0.62);border:1px solid rgba(212,175,55,0.42);text-align:center;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(212,175,55,0.12);animation:softGlow 3.6s ease-in-out infinite;}
 @keyframes softGlow{0%,100%{box-shadow:0 0 18px rgba(212,175,55,0.1);}50%{box-shadow:0 0 32px rgba(212,175,55,0.28);}}
-.couple-name{font-size:52px;line-height:1.15;font-weight:400;}
+.couple-name{font-size:58px;line-height:1.12;font-weight:400;}
 .weds-row{margin:8px 0;display:flex;align-items:center;justify-content:center;gap:12px;}
 .weds-line{height:1px;width:42px;background:rgba(212,175,55,0.5);}
 .weds-label{font-size:12px;text-transform:uppercase;letter-spacing:0.28em;color:var(--gold-light);}
@@ -193,6 +200,8 @@ footer{text-align:center;padding-top:16px;border-top:1px solid rgba(212,175,55,0
 <div class="card-inner">
 <div class="corner-tl"></div>
 <div class="corner-tr"></div>
+<div class="corner-bl"></div>
+<div class="corner-br"></div>
 <div class="replay-wrap">
 <button id="replay-btn" type="button">Replay Envelope</button>
 </div>
