@@ -8,6 +8,9 @@
 <meta property="og:title" content="Pooja Weds Satyajeet — Wedding Invitation" />
 <meta property="og:description" content="Friday, 11th December 2026 • 7:00 PM | K. R. Resort, Balle-Da-Bagh, Akhnoor. Tap to open your animated invitation & RSVP." />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://rajputnaresh.github.io/pooja-weds-satyajeet/" />
+<link rel="canonical" href="https://rajputnaresh.github.io/pooja-weds-satyajeet/" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235c0b1e' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23f6e29c' font-family='Georgia,serif' font-size='22' font-weight='bold'%3EP%26S%3C/text%3E%3C/svg%3E" />
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{--maroon-deep:#3d0814;--maroon-rich:#5c0b1e;--maroon-mid:#7a1228;--gold-light:#f6e29c;--gold-mid:#d4af37;--gold-dark:#a67c1e;--ivory:#fdf8ef;--cream:#f7ebd7;}
@@ -115,6 +118,9 @@ footer{text-align:center;padding-top:16px;border-top:1px solid rgba(212,175,55,0
 .phones a{color:var(--ivory);text-decoration:underline;text-decoration-color:rgba(212,175,55,0.55);}
 .petal{position:fixed;top:-20px;pointer-events:none;z-index:60;animation:fall linear forwards;}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0;}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+.petal{display:none;}
 }
 </style>
 </head>
@@ -303,10 +309,10 @@ Residence Map (Ward No. 4, Khour)
 <h3 class="section-heading gold-text">R.S.V.P.</h3>
 </div>
 <div class="form-stack">
-<input id="guest-name" type="text" placeholder="Your Full Name *" required class="field" />
+<input id="guest-name" type="text" placeholder="Your Full Name *" aria-label="Your Full Name" required class="field" />
 <div class="form-grid-2">
-<input id="guest-phone" type="tel" placeholder="WhatsApp / Phone" class="field" />
-<select id="guest-count" class="field">
+<input id="guest-phone" type="tel" placeholder="WhatsApp / Phone" aria-label="WhatsApp or Phone Number" class="field" />
+<select id="guest-count" aria-label="Number of Guests" class="field">
 <option value="1">1 Guest</option>
 <option value="2" selected>2 Guests</option>
 <option value="3">3 Guests</option>
@@ -315,18 +321,18 @@ Residence Map (Ward No. 4, Khour)
 <option value="6+">6+ Family</option>
 </select>
 </div>
-<select id="guest-events" class="field">
+<select id="guest-events" aria-label="Events Attending" class="field">
 <option value="Reception of Barat (11 Dec)">Attending: Reception of Barat (11 Dec)</option>
 <option value="Mehndi/Haldi + Barat (10–11 Dec)">Attending: Mehndi/Haldi &amp; Barat (10–11 Dec)</option>
 <option value="All Functions (7–12 Dec)">Attending: All Functions (7–12 Dec)</option>
 </select>
-<input id="guest-note" type="text" placeholder="Wishes / Travel Note (optional)" class="field" />
+<input id="guest-note" type="text" placeholder="Wishes / Travel Note (optional)" aria-label="Wishes or Travel Note" class="field" />
 <div class="btn-row-2" style="margin-top: 4px;">
 <button id="rsvp-yes" type="button" class="btn-primary">Joyfully Accepts</button>
 <button id="rsvp-no" type="button" class="btn-outline">Send Blessings</button>
 </div>
 </div>
-<div id="rsvp-feedback" class="hidden"></div>
+<div id="rsvp-feedback" class="hidden" role="status" aria-live="polite"></div>
 </section>
 <footer>
 <div class="peacock-row">
@@ -390,7 +396,10 @@ function launchPetals(count) {
   }
 }
 
+let isOpening = false;
 function openEnvelope() {
+  if (isOpening) return;
+  isOpening = true;
   envelopeBox.classList.add('envelope-open');
   launchPetals(24);
   setTimeout(() => {
@@ -400,6 +409,7 @@ function openEnvelope() {
       mainInvite.classList.remove('hidden');
       mainInvite.classList.add('reveal-invite');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      isOpening = false;
     }, 650);
   }, 950);
 }
@@ -458,7 +468,7 @@ document.getElementById('calendar-btn').addEventListener('click', () => {
   a.href = url;
   a.download = 'Pooja-Satyajeet-Wedding.ics';
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 const RSVP_ENDPOINT = '';
@@ -508,13 +518,21 @@ async function handleRSVP(attending) {
     `Wedding RSVP for Pooja & Satyajeet:\nName: ${name}${phone ? '\nPhone: ' + phone : ''}\nStatus: ${attending ? 'Joyfully Attending (' + count + ')' : 'Sending Blessings'}${attending ? '\nEvents: ' + events : ''}${note ? '\nWishes: ' + note : ''}`
   );
 
-  feedback.innerHTML = `
-    <p style="font-weight:600;">${msg}</p>
-    <a href="https://wa.me/919419256218?text=${waText}" target="_blank" rel="noopener noreferrer"
-       class="btn-primary" style="margin-top:10px; border-radius:9999px; padding:8px 16px;">
-      Send RSVP on WhatsApp to Bhau Family
-    </a>
-  `;
+  feedback.textContent = '';
+  const p = document.createElement('p');
+  p.style.fontWeight = '600';
+  p.textContent = msg;
+  const waLink = document.createElement('a');
+  waLink.href = `https://wa.me/919419256218?text=${waText}`;
+  waLink.target = '_blank';
+  waLink.rel = 'noopener noreferrer';
+  waLink.className = 'btn-primary';
+  waLink.style.marginTop = '10px';
+  waLink.style.borderRadius = '9999px';
+  waLink.style.padding = '8px 16px';
+  waLink.textContent = 'Send RSVP on WhatsApp to Bhau Family';
+  feedback.appendChild(p);
+  feedback.appendChild(waLink);
   feedback.classList.remove('hidden');
   if (attending) launchPetals(18);
 }
