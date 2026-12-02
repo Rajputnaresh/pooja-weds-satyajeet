@@ -20,8 +20,11 @@ body{min-height:100vh;font-family:Georgia,'Palatino Linotype','Book Antiqua',ser
 .font-script{font-family:'Brush Script MT','Segoe Script','Apple Chancery',Georgia,cursive,serif;}
 .gold-text{background:linear-gradient(135deg,#f9e7a8 0%,#d4af37 45%,#fff3c4 70%,#b8891f 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 #envelope-screen{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(circle at center,#610d21 0%,#24030b 100%);transition:opacity 0.65s ease;}
-.mandala-bg{pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.1;}
-.mandala-bg svg{width:420px;height:420px;max-width:92vw;color:var(--gold-mid);}
+.mandala-bg{pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.12;}
+.mandala-bg svg{width:420px;height:420px;max-width:92vw;color:var(--gold-mid);animation:spinSlow 48s linear infinite;}
+@keyframes spinSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.envelope-scene{perspective:1200px;position:relative;width:100%;max-width:340px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 0.35s ease;}
+.envelope-scene:hover{transform:translateY(-4px) scale(1.015);}
 .env-header{text-align:center;margin-bottom:24px;position:relative;z-index:10;}
 .env-kicker{font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(246,226,156,0.8);margin-bottom:4px;}
 .env-title{font-size:26px;font-weight:700;letter-spacing:0.03em;}
@@ -71,7 +74,8 @@ to{opacity:1;transform:translateY(0);}
 .blessings-names{font-size:14px;font-weight:600;color:var(--ivory);margin-top:5px;}
 .hosts-names{font-size:18px;font-weight:700;margin-top:12px;}
 .invite-line{font-size:12px;color:rgba(247,235,215,0.88);max-width:310px;margin:6px auto 0;}
-.couple-box{margin:24px 0;padding:24px 16px;border-radius:14px;background:rgba(44,4,13,0.62);border:1px solid rgba(212,175,55,0.42);text-align:center;}
+.couple-box{margin:24px 0;padding:24px 16px;border-radius:14px;background:rgba(44,4,13,0.62);border:1px solid rgba(212,175,55,0.42);text-align:center;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(212,175,55,0.12);animation:softGlow 3.6s ease-in-out infinite;}
+@keyframes softGlow{0%,100%{box-shadow:0 0 18px rgba(212,175,55,0.1);}50%{box-shadow:0 0 32px rgba(212,175,55,0.28);}}
 .couple-name{font-size:52px;line-height:1.15;font-weight:400;}
 .weds-row{margin:8px 0;display:flex;align-items:center;justify-content:center;gap:12px;}
 .weds-line{height:1px;width:42px;background:rgba(212,175,55,0.5);}
@@ -119,8 +123,13 @@ footer{text-align:center;padding-top:16px;border-top:1px solid rgba(212,175,55,0
 .petal{position:fixed;top:-20px;pointer-events:none;z-index:60;animation:fall linear forwards;}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0;}
 }
+.sparkle{position:fixed;border-radius:9999px;pointer-events:none;z-index:5;background:radial-gradient(circle,#fff3c4 0%,#d4af37 60%,transparent 100%);animation:twinkle 4s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.15;transform:scale(0.7) translateY(0);}50%{opacity:0.75;transform:scale(1.2) translateY(-10px);}}
+.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0);}
 @media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
-.petal{display:none;}
+.petal,.sparkle{display:none;}
+.reveal-on-scroll{opacity:1;transform:none;}
 }
 </style>
 </head>
@@ -539,6 +548,42 @@ async function handleRSVP(attending) {
 
 document.getElementById('rsvp-yes').addEventListener('click', () => handleRSVP(true));
 document.getElementById('rsvp-no').addEventListener('click', () => handleRSVP(false));
+
+// Ambient gold sparkles
+(function spawnSparkles() {
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const size = 2 + Math.random() * 4;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(s);
+  }
+})();
+
+// Staggered scroll-reveal for sections and event cards
+const revealTargets = document.querySelectorAll('#main-invite section, #main-invite .event-card, #main-invite footer');
+revealTargets.forEach((el, idx) => {
+  el.classList.add('reveal-on-scroll');
+  el.style.transitionDelay = Math.min((idx % 6) * 70, 350) + 'ms';
+});
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealTargets.forEach((el) => obs.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
+}
 </script>
 </body>
 </html>
